@@ -187,4 +187,6 @@ module StyleContext = struct
       = "ml_gtk_style_context_has_class"
   external list_classes : style_context -> string list
       = "ml_gtk_style_context_list_classes"
+  external lookup_color : [> `style_context] obj -> string -> (float * float * float * float) option
+      = "ml_gtk_style_context_lookup_color"
 end

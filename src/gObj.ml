@@ -157,6 +157,7 @@ class style_context ctxt = object
   method remove_class cls = StyleContext.remove_class ctxt cls
   method has_class cls = StyleContext.has_class ctxt cls
   method list_classes = StyleContext.list_classes ctxt
+  method lookup_color name = StyleContext.lookup_color ctxt name
 end
 
 class selection_input (sel : Gtk.selection_data) = object

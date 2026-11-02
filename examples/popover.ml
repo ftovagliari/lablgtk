@@ -60,6 +60,11 @@ let main () =
     popover#set_modal check_modal#active;
   end;
   view#misc#grab_focus ();
+
+  window#misc#style_context#lookup_color "theme_selected_bg_color" |> (function
+    | Some (r, g, b, a) -> Printf.printf "Theme selected bg color: r=%f, g=%f, b=%f, a=%f\n%!" r g b a
+    | None -> Printf.printf "Theme selected bg color: None\n%!");
+
   window#connect#destroy ~callback:GMain.quit;
   GMain.main ()
 

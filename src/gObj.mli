@@ -179,6 +179,7 @@ class style_context: Gtk.style_context ->
     method remove_class : string -> unit
     method has_class : string -> bool
     method list_classes : string list
+    method lookup_color : string -> (float * float * float * float) option
   end
 
 (** @gtkdoc gtk gtk-Selections *)

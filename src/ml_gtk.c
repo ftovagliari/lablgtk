@@ -235,6 +235,28 @@ ML_2 (gtk_style_context_has_class, GtkStyleContext_val, String_val, Val_bool)
 CAMLprim value ml_gtk_style_context_list_classes(value ctx)
 { return Val_GList(gtk_style_context_list_classes(GtkStyleContext_val(ctx)), (value_in)Val_string); }
 
+
+CAMLprim value ml_gtk_style_context_lookup_color(value ctx, value name)
+{
+  CAMLparam2(ctx, name);
+  CAMLlocal2(tup, some);
+  GdkRGBA rgba;
+
+  if (!gtk_style_context_lookup_color(GtkStyleContext_val(ctx),
+                                      String_val(name), &rgba))
+    CAMLreturn(Val_unit);                      /* None */
+
+  tup = caml_alloc_tuple(4);
+  Store_field(tup, 0, caml_copy_double(rgba.red));
+  Store_field(tup, 1, caml_copy_double(rgba.green));
+  Store_field(tup, 2, caml_copy_double(rgba.blue));
+  Store_field(tup, 3, caml_copy_double(rgba.alpha));
+
+  some = caml_alloc(1, 0);                     /* Some tup */
+  Store_field(some, 0, tup);
+  CAMLreturn(some);
+}
+
 /* gtkdata.h */
 
 /* gtkadjustment.h */
