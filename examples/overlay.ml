@@ -10,6 +10,11 @@ let lorem = {|Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin sag
 
 let main () =
   GMain.init ();
+
+  let settings = GSettings.get_default () in
+  let theme = GSettings.theme_name settings in
+  Printf.printf "Current theme: %s\n%!" theme;
+
   let window = GWindow.window ~show:true () in
   let vbox = GPack.vbox ~border_width:20 ~spacing:20 ~packing:window#add () in
   let overlay = GBin.overlay ~packing:vbox#add () in
@@ -38,13 +43,24 @@ let main () =
 
   overlay#add_overlay child_1#coerce;
   overlay#add_overlay child_2#coerce;
-  (* overlay#set_overlay_pass_through child_1#coerce true;
-  overlay#set_overlay_pass_through child_2#coerce true; *)
+
+  overlay#set_overlay_pass_through child_1#coerce true;
+  overlay#set_overlay_pass_through child_2#coerce true;
+
+  let change_theme name =
+    GSettings.set_theme_name settings name;
+    let theme = GSettings.theme_name settings in
+    Printf.printf "Current theme: %s\n%!" theme
+  in
 
   child_1#connect#clicked ~callback:(fun () ->
+    change_theme "Graphite-Dark";
+
     overlay#reorder_overlay child_2#coerce 0;
     child_2#set_margin_left (child_2#margin_left + 20));
+
   child_2#connect#clicked ~callback:(fun () ->
+    change_theme "Sweet-Dark-v40";
     overlay#reorder_overlay child_1#coerce 0;
     child_2#set_margin_left (child_2#margin_left - 20));
 

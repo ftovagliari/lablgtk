@@ -1035,3 +1035,42 @@ Unsupported_212(gtk_tooltip_set_custom)
 Unsupported_212(gtk_tooltip_trigger_tooltip_query)
 Unsupported_212(gtk_tooltip_set_tip_area)
 #endif /* HASGTK212 */
+
+
+/* gtksettings.h */
+
+CAMLprim value ml_gtk_settings_get_default(value unit)
+{
+    CAMLparam1(unit);
+    GtkSettings *settings = gtk_settings_get_default();
+
+    if (settings == NULL)
+        caml_failwith("Gtk.Settings.get_default: no default display");
+
+    /* gtk_settings_get_default() returns a borrowed GtkSettings object.
+       Val_GtkAny follows the same GObject wrapping convention used by
+       other borrowed GTK object getters in this file. */
+    CAMLreturn(Val_GtkAny(settings));
+}
+
+CAMLprim value ml_gtk_settings_get_theme_name(value settings)
+{
+    CAMLparam1(settings);
+    CAMLlocal1(result);
+    gchar *theme_name = NULL;
+
+    g_object_get(GObject_val(settings), "gtk-theme-name", &theme_name, NULL);
+    result = caml_copy_string(theme_name != NULL ? theme_name : "");
+    g_free(theme_name);
+
+    CAMLreturn(result);
+}
+
+CAMLprim value ml_gtk_settings_set_theme_name(value settings, value name)
+{
+    CAMLparam2(settings, name);
+
+    g_object_set(GObject_val(settings), "gtk-theme-name", String_val(name), NULL);
+
+    CAMLreturn(Val_unit);
+}

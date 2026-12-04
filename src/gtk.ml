@@ -214,6 +214,9 @@ type spinner = [widget|`spinner]
 
 (* re-export Gobject.obj *)
 type 'a obj = 'a Gobject.obj
+
+(* GtkSettings *)
+type settings = [`settings] obj
   (* constraint 'a = [> `giu] *)
   (* *Props modules break this *)
 
