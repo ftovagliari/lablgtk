@@ -256,6 +256,7 @@ module Widget = struct
   external get_no_show_all: [>`gtkwidget] obj -> bool = "ml_gtk_widget_get_no_show_all"
   external get_name: [>`gtkwidget] obj -> string = "ml_gtk_widget_get_name"
   external get_modifier_style: [>`gtkwidget] obj -> [<`gtkrcstyle] obj = "ml_gtk_widget_get_modifier_style"
+  external get_mapped: [>`gtkwidget] obj -> bool = "ml_gtk_widget_get_mapped"
   external get_margin_top: [>`gtkwidget] obj -> int = "ml_gtk_widget_get_margin_top"
   external get_margin_right: [>`gtkwidget] obj -> int = "ml_gtk_widget_get_margin_right"
   external get_margin_left: [>`gtkwidget] obj -> int = "ml_gtk_widget_get_margin_left"

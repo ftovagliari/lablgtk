@@ -167,6 +167,8 @@ module Widget = struct
   external get_allocated_height : [>`widget] obj -> int
     = "ml_gtk_widget_get_allocated_height"
 
+external get_mapped : [>`widget] obj -> bool = "ml_gtk_widget_get_mapped"
+
   (** @since GTK 2.12 *)
   module Tooltip = struct
     external get_markup : [>`widget] obj -> string

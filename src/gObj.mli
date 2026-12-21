@@ -325,6 +325,7 @@ and widget : ([> Gtk.widget] as 'a) obj ->
     method hexpand : bool
     method hexpand_set : bool
     method is_focus : bool
+    method mapped : bool
     method margin : int
     method margin_bottom : int
     method margin_end : int

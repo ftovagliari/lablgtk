@@ -1036,6 +1036,11 @@ Unsupported_212(gtk_tooltip_trigger_tooltip_query)
 Unsupported_212(gtk_tooltip_set_tip_area)
 #endif /* HASGTK212 */
 
+CAMLprim value ml_gtk_widget_get_mapped(value w)
+{
+  return Val_bool(gtk_widget_get_mapped(GtkWidget_val(w)));
+}
+
 
 /* gtksettings.h */
 

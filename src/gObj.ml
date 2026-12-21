@@ -371,6 +371,7 @@ and widget obj = object (self)
   method drag = new drag_ops (unsafe_cast obj : Gtk.widget obj)
   method coerce = (self :> widget)
   method destroy () = Widget.destroy obj
+  method mapped = Widget.get_mapped obj
 end
 
 class widget_signals_impl obj = object (self)
